@@ -1,12 +1,12 @@
 <?php
 
-namespace Nazar\SsoClient\Support;
+namespace Tohawk89\SsoClient\Support;
 
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 use UnexpectedValueException;
 
 /**

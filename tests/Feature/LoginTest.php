@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
-use Nazar\SsoClient\Events\SsoUserSynced;
-use Nazar\SsoClient\Tests\Fixtures\User;
+use Tohawk89\SsoClient\Events\SsoUserSynced;
+use Tohawk89\SsoClient\Tests\Fixtures\User;
 
 function fakeSsoServer(array $user = []): void
 {

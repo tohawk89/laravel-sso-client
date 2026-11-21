@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Http\Controllers;
+namespace Tohawk89\SsoClient\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;

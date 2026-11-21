@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Exceptions;
+namespace Tohawk89\SsoClient\Exceptions;
 
 use RuntimeException;
 

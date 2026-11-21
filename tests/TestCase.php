@@ -1,14 +1,14 @@
 <?php
 
-namespace Nazar\SsoClient\Tests;
+namespace Tohawk89\SsoClient\Tests;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\SocialiteServiceProvider;
-use Nazar\SsoClient\SsoClientServiceProvider;
-use Nazar\SsoClient\Tests\Fixtures\User;
+use Tohawk89\SsoClient\SsoClientServiceProvider;
+use Tohawk89\SsoClient\Tests\Fixtures\User;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra

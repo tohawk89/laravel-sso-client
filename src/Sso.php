@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient;
+namespace Tohawk89\SsoClient;
 
 /**
  * Small helper around the package config.

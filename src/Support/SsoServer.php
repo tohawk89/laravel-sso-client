@@ -1,13 +1,13 @@
 <?php
 
-namespace Nazar\SsoClient\Support;
+namespace Tohawk89\SsoClient\Support;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Laravel\Socialite\Facades\Socialite;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 
 /**
  * Server-to-server calls to the SSO server.

@@ -1,10 +1,10 @@
 <?php
 
-namespace Nazar\SsoClient\Support;
+namespace Tohawk89\SsoClient\Support;
 
 use Illuminate\Contracts\Session\Session;
 use Laravel\Socialite\Two\User as SocialiteUser;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 
 /**
  * What the package keeps in the Laravel session for an SSO sign-in.

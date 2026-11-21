@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Events;
+namespace Tohawk89\SsoClient\Events;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Events\Dispatchable;

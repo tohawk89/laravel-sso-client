@@ -1,10 +1,10 @@
 <?php
 
-namespace Nazar\SsoClient\Console;
+namespace Tohawk89\SsoClient\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 use Throwable;
 
 class TestCommand extends Command

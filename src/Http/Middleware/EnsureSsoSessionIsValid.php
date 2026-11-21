@@ -1,17 +1,17 @@
 <?php
 
-namespace Nazar\SsoClient\Http\Middleware;
+namespace Tohawk89\SsoClient\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Nazar\SsoClient\Events\SsoUserLoggedOut;
-use Nazar\SsoClient\Listeners\NotifySsoServerOfLogout;
-use Nazar\SsoClient\Sso;
-use Nazar\SsoClient\Support\LogoutMarker;
-use Nazar\SsoClient\Support\SsoServer;
-use Nazar\SsoClient\Support\SsoSession;
+use Tohawk89\SsoClient\Events\SsoUserLoggedOut;
+use Tohawk89\SsoClient\Listeners\NotifySsoServerOfLogout;
+use Tohawk89\SsoClient\Sso;
+use Tohawk89\SsoClient\Support\LogoutMarker;
+use Tohawk89\SsoClient\Support\SsoServer;
+use Tohawk89\SsoClient\Support\SsoSession;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

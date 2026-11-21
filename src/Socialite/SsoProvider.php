@@ -1,11 +1,11 @@
 <?php
 
-namespace Nazar\SsoClient\Socialite;
+namespace Tohawk89\SsoClient\Socialite;
 
 use Illuminate\Support\Facades\Http;
 use Laravel\Socialite\Two\AbstractProvider;
 use Laravel\Socialite\Two\User;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 
 /**
  * Socialite driver for the SSO server: authorization code + PKCE (S256).

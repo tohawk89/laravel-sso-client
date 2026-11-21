@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Http\Controllers;
+namespace Tohawk89\SsoClient\Http\Controllers;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
@@ -10,9 +10,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
-use Nazar\SsoClient\Actions\SyncUser;
-use Nazar\SsoClient\Exceptions\SsoUserNotAllowed;
-use Nazar\SsoClient\Support\SsoSession;
+use Tohawk89\SsoClient\Actions\SyncUser;
+use Tohawk89\SsoClient\Exceptions\SsoUserNotAllowed;
+use Tohawk89\SsoClient\Support\SsoSession;
 
 class CallbackController
 {

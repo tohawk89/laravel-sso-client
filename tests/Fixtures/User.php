@@ -1,9 +1,9 @@
 <?php
 
-namespace Nazar\SsoClient\Tests\Fixtures;
+namespace Tohawk89\SsoClient\Tests\Fixtures;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Nazar\SsoClient\Concerns\HasSso;
+use Tohawk89\SsoClient\Concerns\HasSso;
 
 class User extends Authenticatable
 {

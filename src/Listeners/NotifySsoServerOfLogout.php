@@ -1,10 +1,10 @@
 <?php
 
-namespace Nazar\SsoClient\Listeners;
+namespace Tohawk89\SsoClient\Listeners;
 
 use Illuminate\Auth\Events\Logout;
-use Nazar\SsoClient\Support\SsoServer;
-use Nazar\SsoClient\Support\SsoSession;
+use Tohawk89\SsoClient\Support\SsoServer;
+use Tohawk89\SsoClient\Support\SsoSession;
 
 /**
  * Any logout in this app (the package's /logout, a starter kit Livewire action,

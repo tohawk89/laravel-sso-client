@@ -1,13 +1,13 @@
 <?php
 
-namespace Nazar\SsoClient\Http\Controllers;
+namespace Tohawk89\SsoClient\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Nazar\SsoClient\Events\SsoUserLoggedOut;
-use Nazar\SsoClient\Support\LogoutMarker;
-use Nazar\SsoClient\Support\LogoutTokenVerifier;
+use Tohawk89\SsoClient\Events\SsoUserLoggedOut;
+use Tohawk89\SsoClient\Support\LogoutMarker;
+use Tohawk89\SsoClient\Support\LogoutTokenVerifier;
 use Throwable;
 
 /**

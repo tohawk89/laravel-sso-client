@@ -1,10 +1,10 @@
 <?php
 
-namespace Nazar\SsoClient\Console;
+namespace Tohawk89\SsoClient\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 
 use function Laravel\Prompts\confirm;
 
@@ -93,7 +93,7 @@ class InstallCommand extends Command
         $path = app_path('Models/User.php');
 
         if (! $files->exists($path)) {
-            $this->components->warn('app/Models/User.php not found; add Nazar\SsoClient\Concerns\HasSso to your user model yourself (optional).');
+            $this->components->warn('app/Models/User.php not found; add Tohawk89\SsoClient\Concerns\HasSso to your user model yourself (optional).');
 
             return;
         }
@@ -108,7 +108,7 @@ class InstallCommand extends Command
             return;
         }
 
-        $contents = preg_replace('/^namespace App\\\\Models;\n/m', "namespace App\\Models;\n\nuse Nazar\\SsoClient\\Concerns\\HasSso;", $contents, 1);
+        $contents = preg_replace('/^namespace App\\\\Models;\n/m', "namespace App\\Models;\n\nuse Tohawk89\\SsoClient\\Concerns\\HasSso;", $contents, 1);
         $contents = preg_replace('/(class User extends [^{]+\{\n)(\s*)/', "$1$2use HasSso;\n$2", $contents, 1);
 
         $files->put($path, $contents);

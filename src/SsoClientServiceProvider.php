@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient;
+namespace Tohawk89\SsoClient;
 
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Contracts\Http\Kernel;
@@ -8,12 +8,12 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Socialite\Contracts\Factory as SocialiteFactory;
-use Nazar\SsoClient\Console\InstallCommand;
-use Nazar\SsoClient\Console\TestCommand;
-use Nazar\SsoClient\Http\Middleware\BlockLocalAuthentication;
-use Nazar\SsoClient\Http\Middleware\EnsureSsoSessionIsValid;
-use Nazar\SsoClient\Listeners\NotifySsoServerOfLogout;
-use Nazar\SsoClient\Socialite\SsoProvider;
+use Tohawk89\SsoClient\Console\InstallCommand;
+use Tohawk89\SsoClient\Console\TestCommand;
+use Tohawk89\SsoClient\Http\Middleware\BlockLocalAuthentication;
+use Tohawk89\SsoClient\Http\Middleware\EnsureSsoSessionIsValid;
+use Tohawk89\SsoClient\Listeners\NotifySsoServerOfLogout;
+use Tohawk89\SsoClient\Socialite\SsoProvider;
 
 class SsoClientServiceProvider extends ServiceProvider
 {

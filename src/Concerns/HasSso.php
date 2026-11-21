@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Concerns;
+namespace Tohawk89\SsoClient\Concerns;
 
 use Illuminate\Database\Eloquent\Builder;
 

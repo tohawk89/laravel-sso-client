@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Support;
+namespace Tohawk89\SsoClient\Support;
 
 use Illuminate\Support\Facades\Cache;
 

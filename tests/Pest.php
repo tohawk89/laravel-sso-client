@@ -1,8 +1,8 @@
 <?php
 
 use Firebase\JWT\JWT;
-use Nazar\SsoClient\Tests\Inactive\InactiveTestCase;
-use Nazar\SsoClient\Tests\TestCase;
+use Tohawk89\SsoClient\Tests\Inactive\InactiveTestCase;
+use Tohawk89\SsoClient\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in('Feature');
 pest()->extend(InactiveTestCase::class)->in('Inactive');

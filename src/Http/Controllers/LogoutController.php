@@ -1,11 +1,11 @@
 <?php
 
-namespace Nazar\SsoClient\Http\Controllers;
+namespace Tohawk89\SsoClient\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Sso;
 
 class LogoutController
 {

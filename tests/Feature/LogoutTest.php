@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Http;
-use Nazar\SsoClient\Tests\Fixtures\User;
+use Tohawk89\SsoClient\Tests\Fixtures\User;
 
 function ssoSession(array $overrides = []): array
 {

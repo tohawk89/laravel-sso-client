@@ -1,6 +1,6 @@
 @props(['label' => 'Sign in with SSO'])
 
-@if (\Nazar\SsoClient\Sso::active())
+@if (\Tohawk89\SsoClient\Sso::active())
     <a href="{{ route('sso.login') }}" {{ $attributes->merge(['class' => 'btn btn-primary w-full']) }}>
         {{ $label }}
     </a>

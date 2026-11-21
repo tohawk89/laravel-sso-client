@@ -1,5 +1,7 @@
 # Laravel SSO Client
 
+[![Tests](https://github.com/tohawk89/laravel-sso-client/actions/workflows/tests.yml/badge.svg)](https://github.com/tohawk89/laravel-sso-client/actions/workflows/tests.yml)
+
 Plug-and-play Single Sign-On for Laravel 12/13 apps. You install it, add three values to `.env`, and your app signs users in through your central SSO server:
 
 - `/login` is sent to the SSO server (OAuth 2.0 authorization code + PKCE).
@@ -7,6 +9,8 @@ Plug-and-play Single Sign-On for Laravel 12/13 apps. You install it, add three v
 - **Global logout**: signing out in any app signs the user out of every app.
 - It works for **online and local** apps at the same time (back-channel push or polling).
 - Your existing Breeze / Fortify / Livewire starter-kit login is replaced only while SSO is switched on.
+
+> **Status:** early release (0.x). It is tested on PHP 8.3 to 8.5 and Laravel 12 and 13, but the API may still change before 1.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Requirements
 
@@ -17,7 +21,7 @@ Plug-and-play Single Sign-On for Laravel 12/13 apps. You install it, add three v
 ## Install
 
 ```bash
-composer require nazar/laravel-sso-client
+composer require tohawk89/laravel-sso-client
 php artisan sso:install
 ```
 
@@ -92,8 +96,8 @@ Local machines (`http://app.test`) can't receive pushes from an online server, s
 ## Hooks
 
 ```php
-use Nazar\SsoClient\Events\SsoUserSynced;
-use Nazar\SsoClient\Events\SsoUserLoggedOut;
+use Tohawk89\SsoClient\Events\SsoUserSynced;
+use Tohawk89\SsoClient\Events\SsoUserLoggedOut;
 
 Event::listen(function (SsoUserSynced $e) {
     // $e->user, $e->ssoUser->getRaw(), $e->wasCreated

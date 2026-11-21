@@ -1,6 +1,6 @@
 <?php
 
-namespace Nazar\SsoClient\Http\Middleware;
+namespace Tohawk89\SsoClient\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;

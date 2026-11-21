@@ -1,9 +1,19 @@
 {
-    "name": "nazar/laravel-sso-client",
+    "name": "tohawk89/laravel-sso-client",
     "description": "Plug-and-play Single Sign-On client for Laravel apps: OAuth 2.0 + PKCE login, user sync and global logout against your SSO server.",
     "keywords": ["laravel", "sso", "oauth2", "pkce", "single-sign-on", "socialite", "livewire"],
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/tohawk89/laravel-sso-client",
+    "support": {
+        "issues": "https://github.com/tohawk89/laravel-sso-client/issues",
+        "source": "https://github.com/tohawk89/laravel-sso-client"
+    },
+    "authors": [
+        {
+            "name": "Nazar"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "illuminate/support": "^12.0|^13.0",
@@ -19,18 +29,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Nazar\\SsoClient\\": "src/"
+            "Tohawk89\\SsoClient\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Nazar\\SsoClient\\Tests\\": "tests/"
+            "Tohawk89\\SsoClient\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Nazar\\SsoClient\\SsoClientServiceProvider"
+                "Tohawk89\\SsoClient\\SsoClientServiceProvider"
             ]
         }
     },

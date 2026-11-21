@@ -1,8 +1,8 @@
 <?php
 
-namespace Nazar\SsoClient\Tests\Inactive;
+namespace Tohawk89\SsoClient\Tests\Inactive;
 
-use Nazar\SsoClient\Tests\TestCase;
+use Tohawk89\SsoClient\Tests\TestCase;
 
 class InactiveTestCase extends TestCase
 {

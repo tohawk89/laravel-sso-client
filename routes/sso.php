@@ -1,11 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Nazar\SsoClient\Http\Controllers\BackchannelLogoutController;
-use Nazar\SsoClient\Http\Controllers\CallbackController;
-use Nazar\SsoClient\Http\Controllers\LoginController;
-use Nazar\SsoClient\Http\Controllers\LogoutController;
-use Nazar\SsoClient\Sso;
+use Tohawk89\SsoClient\Http\Controllers\BackchannelLogoutController;
+use Tohawk89\SsoClient\Http\Controllers\CallbackController;
+use Tohawk89\SsoClient\Http\Controllers\LoginController;
+use Tohawk89\SsoClient\Http\Controllers\LogoutController;
+use Tohawk89\SsoClient\Sso;
 
 Route::middleware(config('sso.middleware', ['web']))->group(function () {
     Route::get('sso/login', LoginController::class)->middleware('guest')->name('sso.login');

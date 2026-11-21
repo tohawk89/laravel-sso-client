@@ -1,14 +1,14 @@
 <?php
 
-namespace Nazar\SsoClient\Actions;
+namespace Tohawk89\SsoClient\Actions;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Two\User as SocialiteUser;
-use Nazar\SsoClient\Events\SsoUserSynced;
-use Nazar\SsoClient\Exceptions\SsoUserNotAllowed;
+use Tohawk89\SsoClient\Events\SsoUserSynced;
+use Tohawk89\SsoClient\Exceptions\SsoUserNotAllowed;
 
 /**
  * Find (by sso_id, then email) or create the local user for an SSO account.
