@@ -4,7 +4,7 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
-## Unreleased
+## 0.2.0 - 2026-11-21
 
 ### Fixed
 - `sso:install` no longer looks stuck: the "Run the migration?" question was hidden after an internal `vendor:publish` call and only showed after pressing Enter.
