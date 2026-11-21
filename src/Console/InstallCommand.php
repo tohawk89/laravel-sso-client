@@ -53,7 +53,7 @@ class InstallCommand extends Command
         $this->newLine();
 
         $this->components->bulletList(array_filter([
-            'In the SSO admin: Sites → your site → Add environment, and use the URLs above.',
+            'In the SSO admin: Sites > your site > Add environment, and use the URLs above.',
             'Paste the generated SSO_URL, SSO_CLIENT_ID, SSO_CLIENT_SECRET into .env and set SSO_ENABLED=true.',
             'Until then this app keeps its normal Laravel login.',
             'When active, /login goes to SSO, and register / password reset routes are blocked (SSO_ALLOW_LOCAL_LOGIN=false).',
