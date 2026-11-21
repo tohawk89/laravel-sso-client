@@ -57,7 +57,7 @@ abstract class TestCase extends Orchestra
             $table->timestamps();
         });
 
-        (require __DIR__.'/../database/migrations/add_sso_id_to_users_table.php')->up();
+        (require __DIR__.'/../database/migrations/2025_01_01_000000_add_sso_id_to_users_table.php')->up();
     }
 
     protected function defineRoutes($router): void

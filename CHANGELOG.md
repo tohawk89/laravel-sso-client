@@ -4,6 +4,18 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
+## Unreleased
+
+### Fixed
+- `sso:install` no longer looks stuck: the "Run the migration?" question was hidden after an internal `vendor:publish` call and only showed after pressing Enter.
+- Published migrations now get a standard timestamped name (`2026_..._add_sso_id_to_users_table.php`).
+- Adding the `HasSso` trait works with Windows (CRLF) line endings.
+
+### Changed
+- `sso:install` uses Laravel Prompts and asks its questions up front.
+- `sso:install` can be re-run to update an existing install: publishes only new migrations, runs only pending ones, keeps `config/sso.php` (`--force` replaces it with a `.bak` backup), and renames the 0.1.0 untimestamped migration without re-running it.
+- The `users.sso_id` migration is safe to run twice and uses the configured user model's table.
+
 ## 0.1.0 - 2026-11-21
 
 First release.

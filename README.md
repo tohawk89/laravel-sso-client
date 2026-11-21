@@ -33,6 +33,18 @@ php artisan sso:install
 4. adds the optional `HasSso` trait to `App\Models\User`
 5. prints the **callback URL** and **back-channel logout URL** to register on the SSO server
 
+### Updating
+
+After `composer update`, run `php artisan sso:install` again. It only adds what is new:
+new migrations are published and run, missing `.env` keys are added, and your
+`config/sso.php` is kept (it tells you if the latest version has new options; use
+`--force` to replace it, a backup is saved as `config/sso.php.bak`). Existing data
+is never touched: the migrations skip changes that are already in the database.
+
+Apps installed with 0.1.0 have an untimestamped `add_sso_id_to_users_table.php`
+migration; re-running `sso:install` renames it to a standard timestamped name and
+updates the `migrations` table so it is not run again.
+
 ## Configure
 
 In the SSO admin, go to **Sites → your site → Add environment**. Use one environment per place the app runs (Production, Staging, Local). Each environment gets its own client ID and secret. Paste the block it shows into `.env`:
