@@ -4,7 +4,7 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
-## Unreleased
+## 0.4.0 - 2026-12-06
 
 ### Added
 - Token handoff for SPA and mobile clients (`SSO_TOKEN_HANDOFF=true`). Clients that can't use the session cookie open `GET /sso/handoff`, get a one-time code on an allow-listed `redirect_uri`, and swap it at `POST /sso/handoff/token` for an API token (Laravel Sanctum by default, or your own `IssuesApiTokens`). Optional PKCE for mobile apps. `DELETE /sso/handoff/token` signs out.
