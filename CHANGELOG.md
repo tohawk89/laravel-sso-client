@@ -4,6 +4,15 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
+## Unreleased
+
+### Added
+- Token handoff for SPA and mobile clients (`SSO_TOKEN_HANDOFF=true`). Clients that can't use the session cookie open `GET /sso/handoff`, get a one-time code on an allow-listed `redirect_uri`, and swap it at `POST /sso/handoff/token` for an API token (Laravel Sanctum by default, or your own `IssuesApiTokens`). Optional PKCE for mobile apps. `DELETE /sso/handoff/token` signs out.
+- `sso.token` middleware for API routes: signs a handoff token out when the user signs out of SSO, by back-channel push or by polling. Each token keeps its own SSO tokens.
+
+### Fixed
+- With `SSO_REMEMBER=true`, a user signed back in by the remember-me cookie after their session expired was treated as a local-password login, so global logout no longer reached them. The SSO sign-in is now kept per device (cache + `sso_remember` cookie) and restored. If it can't be found, the user is sent through SSO again, which is silent while their SSO session is alive.
+
 ## 0.3.1 - 2026-12-06
 
 ### Fixed

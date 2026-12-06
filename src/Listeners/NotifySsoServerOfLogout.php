@@ -3,6 +3,7 @@
 namespace Tohawk89\SsoClient\Listeners;
 
 use Illuminate\Auth\Events\Logout;
+use Tohawk89\SsoClient\Support\RememberedSsoSession;
 use Tohawk89\SsoClient\Support\SsoServer;
 use Tohawk89\SsoClient\Support\SsoSession;
 
@@ -23,21 +24,21 @@ class NotifySsoServerOfLogout
 
     public function handle(Logout $event): void
     {
+        $request = request();
+        $sso = $request->hasSession() ? new SsoSession($request->session()) : null;
+
+        // Signed out on this device: remember-me must not bring the SSO sign-in back.
+        if ($sso) {
+            RememberedSsoSession::forget($sso);
+        }
+
         if (static::$skip) {
             static::$skip = false;
 
             return;
         }
 
-        $request = request();
-
-        if (! $request->hasSession()) {
-            return;
-        }
-
-        $sso = new SsoSession($request->session());
-
-        if ($sso->active()) {
+        if ($sso?->active()) {
             $this->server->logout($sso);
         }
     }

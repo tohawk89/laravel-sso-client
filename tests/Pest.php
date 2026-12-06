@@ -1,11 +1,13 @@
 <?php
 
 use Firebase\JWT\JWT;
+use Tohawk89\SsoClient\Tests\Handoff\HandoffTestCase;
 use Tohawk89\SsoClient\Tests\Inactive\InactiveTestCase;
 use Tohawk89\SsoClient\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in('Feature');
 pest()->extend(InactiveTestCase::class)->in('Inactive');
+pest()->extend(HandoffTestCase::class)->in('Handoff');
 
 /**
  * An RSA key pair + matching JWKS, standing in for the SSO server's Passport keys.

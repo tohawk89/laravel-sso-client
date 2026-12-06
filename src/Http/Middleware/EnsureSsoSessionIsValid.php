@@ -5,14 +5,16 @@ namespace Tohawk89\SsoClient\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response;
 use Tohawk89\SsoClient\Events\SsoUserLoggedOut;
 use Tohawk89\SsoClient\Listeners\NotifySsoServerOfLogout;
 use Tohawk89\SsoClient\Sso;
 use Tohawk89\SsoClient\Support\LogoutMarker;
+use Tohawk89\SsoClient\Support\RememberedSsoSession;
 use Tohawk89\SsoClient\Support\SsoServer;
 use Tohawk89\SsoClient\Support\SsoSession;
-use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Signs the user out here once they signed out of SSO anywhere else:
@@ -31,9 +33,20 @@ class EnsureSsoSessionIsValid
 
         $sso = new SsoSession($request->session());
 
-        // Signed in with a local password (allow_local_login): nothing to check.
         if (! $sso->active()) {
-            return $next($request);
+            // Signed in with a local password (allow_local_login): nothing to check.
+            if (! Auth::viaRemember()) {
+                return $next($request);
+            }
+
+            // Signed back in by the remember-me cookie: bring back this device's SSO sign-in.
+            if (! RememberedSsoSession::restore($request, $sso, Auth::user())) {
+                if (Sso::localLoginAllowed() && ! RememberedSsoSession::hasCookie($request)) {
+                    return $next($request);
+                }
+
+                return $this->reauthenticate($request);
+            }
         }
 
         $sub = (string) $sso->get('sub');
@@ -58,9 +71,28 @@ class EnsureSsoSessionIsValid
             }
 
             $sso->put('checked_at', time());
+            RememberedSsoSession::save($sso);
         }
 
         return $next($request);
+    }
+
+    /**
+     * The SSO sign-in behind a remember-me login can't be found (e.g. the cache was cleared):
+     * sign out on this device only and go through SSO again, silently if the SSO session is alive.
+     */
+    private function reauthenticate(Request $request): Response
+    {
+        Auth::guard(config('auth.defaults.guard'))->logoutCurrentDevice();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        Cookie::queue(Cookie::forget(RememberedSsoSession::COOKIE));
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Please sign in again.'], 401);
+        }
+
+        return redirect()->guest(route('sso.login'));
     }
 
     private function endSession(Request $request, string $sub, string $reason): Response

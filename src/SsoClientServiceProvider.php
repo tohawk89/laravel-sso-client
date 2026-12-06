@@ -11,17 +11,25 @@ use Laravel\Socialite\Contracts\Factory as SocialiteFactory;
 use Tohawk89\SsoClient\Console\InstallCommand;
 use Tohawk89\SsoClient\Console\RefreshCommand;
 use Tohawk89\SsoClient\Console\TestCommand;
+use Tohawk89\SsoClient\Contracts\IssuesApiTokens;
+use Tohawk89\SsoClient\Events\SsoUserLoggedOut;
 use Tohawk89\SsoClient\Http\Middleware\BlockLocalAuthentication;
 use Tohawk89\SsoClient\Http\Middleware\EnsureSsoSessionIsValid;
+use Tohawk89\SsoClient\Http\Middleware\EnsureSsoTokenIsValid;
 use Tohawk89\SsoClient\Http\Middleware\RedirectToSsoProfile;
 use Tohawk89\SsoClient\Listeners\NotifySsoServerOfLogout;
+use Tohawk89\SsoClient\Listeners\RevokeHandoffTokens;
 use Tohawk89\SsoClient\Socialite\SsoProvider;
+use Tohawk89\SsoClient\TokenHandoff\SanctumTokenIssuer;
+use Tohawk89\SsoClient\TokenHandoff\TokenHandoff;
 
 class SsoClientServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/sso.php', 'sso');
+
+        $this->app->bindIf(IssuesApiTokens::class, SanctumTokenIssuer::class);
     }
 
     public function boot(): void
@@ -38,6 +46,9 @@ class SsoClientServiceProvider extends ServiceProvider
 
         $this->registerSocialiteDriver();
 
+        // Always available, so API routes using it keep working while SSO is switched off.
+        $this->app['router']->aliasMiddleware('sso.token', EnsureSsoTokenIsValid::class);
+
         // Installed but not switched on (or not configured yet): stay out of the way,
         // so the app keeps its normal Laravel login.
         if (! Sso::active()) {
@@ -52,6 +63,10 @@ class SsoClientServiceProvider extends ServiceProvider
         $this->registerMiddleware();
 
         Event::listen(Logout::class, NotifySsoServerOfLogout::class);
+
+        if (TokenHandoff::enabled()) {
+            Event::listen(SsoUserLoggedOut::class, RevokeHandoffTokens::class);
+        }
     }
 
     private function registerSocialiteDriver(): void

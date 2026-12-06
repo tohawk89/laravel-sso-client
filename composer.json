@@ -28,6 +28,9 @@
         "pestphp/pest": "^4.0|^5.0",
         "pestphp/pest-plugin-laravel": "^4.0|^5.0"
     },
+    "suggest": {
+        "laravel/sanctum": "Default token issuer for the SPA/mobile token handoff."
+    },
     "autoload": {
         "psr-4": {
             "Tohawk89\\SsoClient\\": "src/"

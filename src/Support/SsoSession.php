@@ -25,6 +25,22 @@ class SsoSession
         ]);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    public function all(): array
+    {
+        return (array) $this->session->get(Sso::SESSION, []);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function fill(array $data): void
+    {
+        $this->session->put(Sso::SESSION, $data);
+    }
+
     public function active(): bool
     {
         return filled($this->get('sub'));
