@@ -9,9 +9,11 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Socialite\Contracts\Factory as SocialiteFactory;
 use Tohawk89\SsoClient\Console\InstallCommand;
+use Tohawk89\SsoClient\Console\RefreshCommand;
 use Tohawk89\SsoClient\Console\TestCommand;
 use Tohawk89\SsoClient\Http\Middleware\BlockLocalAuthentication;
 use Tohawk89\SsoClient\Http\Middleware\EnsureSsoSessionIsValid;
+use Tohawk89\SsoClient\Http\Middleware\RedirectToSsoProfile;
 use Tohawk89\SsoClient\Listeners\NotifySsoServerOfLogout;
 use Tohawk89\SsoClient\Socialite\SsoProvider;
 
@@ -27,7 +29,7 @@ class SsoClientServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'sso');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([InstallCommand::class, TestCommand::class]);
+            $this->commands([InstallCommand::class, TestCommand::class, RefreshCommand::class]);
 
             $this->publishes([__DIR__.'/../config/sso.php' => config_path('sso.php')], 'sso-config');
             $this->publishesMigrations([__DIR__.'/../database/migrations' => database_path('migrations')], 'sso-migrations');
@@ -101,6 +103,13 @@ class SsoClientServiceProvider extends ServiceProvider
             foreach ($middleware as $class) {
                 $this->app->make(Kernel::class)->appendMiddlewareToGroup('web', $class);
             }
+        }
+
+        // Global, so /profile is handed to the SSO server even when the app has no such route.
+        $this->app->afterResolving(Kernel::class, fn ($kernel) => $kernel->pushMiddleware(RedirectToSsoProfile::class));
+
+        if ($this->app->resolved(Kernel::class)) {
+            $this->app->make(Kernel::class)->pushMiddleware(RedirectToSsoProfile::class);
         }
     }
 }

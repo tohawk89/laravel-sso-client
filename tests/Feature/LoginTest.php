@@ -101,3 +101,13 @@ it('restarts the login when the state does not match', function () {
 it('handles a denied sign-in from the server', function () {
     $this->get('/sso/callback?error=access_denied')->assertRedirect('/')->assertSessionHas('sso_error');
 });
+
+it('does not link an existing local user when the SSO email is not verified', function () {
+    $existing = User::create(['name' => 'Victim', 'email' => 'aisyah@example.com', 'password' => 'x']);
+    fakeSsoServer(['email_verified' => false]);
+
+    callback();
+
+    expect($existing->fresh()->sso_id)->toBeNull();
+    $this->assertGuest();
+});

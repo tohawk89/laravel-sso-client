@@ -21,9 +21,14 @@ class SyncUser
         $model = config('sso.user_model');
         $idColumn = config('sso.sso_id_column', 'sso_id');
 
+        $raw = $ssoUser->getRaw();
+        $emailVerified = ! empty($raw['email_verified']);
+
         $user = $model::query()->where($idColumn, $ssoUser->getId())->first();
 
-        if (! $user && config('sso.link_by_email') && filled($ssoUser->getEmail())) {
+        // Only trust an email the SSO server has verified; otherwise anyone could claim an
+        // existing local account by changing their SSO email to its address.
+        if (! $user && config('sso.link_by_email') && $emailVerified && filled($ssoUser->getEmail())) {
             $user = $model::query()->where('email', $ssoUser->getEmail())->whereNull($idColumn)->first();
         }
 
@@ -41,16 +46,20 @@ class SyncUser
             $wasCreated = true;
         }
 
-        $raw = $ssoUser->getRaw();
         $attributes = [$idColumn => (string) $ssoUser->getId()];
 
         foreach ((array) config('sso.sync_attributes', []) as $column => $field) {
+            // A changed but not yet verified address isn't copied over an existing user's email.
+            if ($field === 'email' && ! $emailVerified && ! $wasCreated) {
+                continue;
+            }
+
             if (array_key_exists($field, $raw)) {
                 $attributes[$column] = $raw[$field];
             }
         }
 
-        if (! empty($raw['email_verified']) && $user->getConnection()->getSchemaBuilder()->hasColumn($user->getTable(), 'email_verified_at')) {
+        if ($emailVerified &&$user->getConnection()->getSchemaBuilder()->hasColumn($user->getTable(), 'email_verified_at')) {
             $attributes['email_verified_at'] = $user->email_verified_at ?? now();
         }
 

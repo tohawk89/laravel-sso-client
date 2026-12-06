@@ -5,6 +5,7 @@ namespace Tohawk89\SsoClient\Console;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Tohawk89\SsoClient\Sso;
+use Tohawk89\SsoClient\Support\ServerConfig;
 use Throwable;
 
 class TestCommand extends Command
@@ -60,6 +61,14 @@ class TestCommand extends Command
         }
 
         $this->components->task('Client ID and secret accepted');
+
+        ServerConfig::forget();
+        $profile = ServerConfig::profile();
+        $this->components->twoColumnDetail(
+            'SSO profile page',
+            $profile['enabled'] ? '<fg=green>on</> for /'.implode(', /', $profile['paths']) : 'off (set on the SSO server, per environment)',
+        );
+
         $this->components->info('SSO is ready.');
 
         return self::SUCCESS;

@@ -35,6 +35,8 @@ abstract class TestCase extends Orchestra
             'client_secret' => 'secret-xyz',
             'user_model' => User::class,
             'redirect_after_login' => '/dashboard',
+            // Enabled in ProfileRedirectTest, so other tests make no config requests.
+            'profile_redirect' => false,
         ], $this->ssoConfig()));
     }
 

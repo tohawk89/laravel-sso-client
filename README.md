@@ -73,7 +73,7 @@ Until `SSO_ENABLED=true` **and** `SSO_URL`, `SSO_CLIENT_ID` and `SSO_CLIENT_SECR
 |---|---|---|
 | `SSO_ALLOW_LOCAL_LOGIN` | `false` | `false`: `/login` goes to SSO, and register, password-reset and local 2FA routes redirect to SSO. `true`: your own login page stays; add `<x-sso::login-button />` to it. |
 | `SSO_AUTO_CREATE_USERS` | `true` | Create a local user the first time someone signs in. |
-| `SSO_LINK_BY_EMAIL` | `true` | Link an existing local user with the same email. |
+| `SSO_LINK_BY_EMAIL` | `true` | Link an existing local user with the same email, if the SSO server reports that email as verified. |
 | `SSO_REDIRECT_AFTER_LOGIN` | `/dashboard` | Where users land after signing in (or the page they originally asked for). |
 | `SSO_REDIRECT_AFTER_LOGOUT` | `/` | Where users land after signing out. |
 | `SSO_LOGOUT_MODE` | `auto` | `auto` = accept back-channel pushes and poll as a safety net. `backchannel` = pushes only. `poll` = polling only (for local machines the server can't reach). |
@@ -81,6 +81,8 @@ Until `SSO_ENABLED=true` **and** `SSO_URL`, `SSO_CLIENT_ID` and `SSO_CLIENT_SECR
 | `SSO_FAIL_OPEN` | `true` | Keep users signed in if the SSO server is briefly unreachable. |
 | `SSO_REDIRECT_URI` | (APP host)`/sso/callback` | Full callback URL override, for apps behind a proxy. |
 | `SSO_REMEMBER` | `false` | Use Laravel's "remember me" cookie for SSO sign-ins. |
+| `SSO_PROFILE_REDIRECT` | `true` | Follow the SSO server's "use the SSO profile page" setting. Set `false` to keep your own profile page regardless. |
+| `SSO_SERVER_CONFIG_TTL` | `600` | Seconds to cache this app's settings from the SSO server. |
 
 Attribute mapping (`sync_attributes`), the user model and blocked route names are in `config/sso.php`.
 
@@ -95,6 +97,14 @@ Attribute mapping (`sync_attributes`), the user model and blocked route names ar
 | POST | `/sso/backchannel-logout` | `sso.backchannel` (no CSRF; verified with an RS256 JWT) |
 
 The package registers its routes after your app's own routes, so the existing `login` and `logout` routes are replaced.
+
+## Profile page on the SSO server
+
+On the SSO server, edit an environment and turn on **Use the SSO profile page**, then list the paths in your app that should open it (default `profile`; `*` works as a wildcard, e.g. `account/*`). Browser `GET` requests to those paths then redirect to the SSO profile, which shows a **Back to {your app}** button. This works even if your app has no `/profile` route.
+
+- The app fetches the setting with its client ID and secret, and caches it for `SSO_SERVER_CONFIG_TTL` seconds. Run `php artisan sso:refresh` to pick up a change straight away.
+- If the SSO server can't be reached, nothing is redirected.
+- Redirects only ever go to the host in `SSO_URL`.
 
 ## How logout works
 

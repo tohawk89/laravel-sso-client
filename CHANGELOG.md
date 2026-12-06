@@ -4,6 +4,15 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
+## 0.3.0 - Unreleased
+
+### Added
+- Profile redirect: when the SSO server turns on "Use the SSO profile page" for this environment, the paths it lists (e.g. `/profile`) redirect to the SSO profile page with a `return_to` link back. Settings come from the server's `GET api/client/config` and are cached (`SSO_SERVER_CONFIG_TTL`, default 600 s). Opt out with `SSO_PROFILE_REDIRECT=false`. Needs an SSO server that has this endpoint.
+- `php artisan sso:refresh` fetches the server settings again. `sso:test` now shows them.
+
+### Security
+- `link_by_email` only links an existing local user when the SSO server reports the email as verified. An unverified email change on the SSO server is no longer copied over an existing user's email.
+
 ## 0.2.0 - 2026-11-21
 
 ### Fixed

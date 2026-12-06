@@ -53,6 +53,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Profile page
+    |--------------------------------------------------------------------------
+    |
+    | Admins can set, per environment on the SSO server, that this app uses the
+    | SSO profile page and which paths (e.g. /profile) should open it. The app
+    | fetches those settings and caches them for server_config_ttl seconds
+    | (php artisan sso:refresh fetches them again). Set false to ignore them.
+    |
+    */
+
+    'profile_redirect' => (bool) env('SSO_PROFILE_REDIRECT', true),
+
+    'server_config_ttl' => (int) env('SSO_SERVER_CONFIG_TTL', 600),
+
+    /*
+    |--------------------------------------------------------------------------
     | Users
     |--------------------------------------------------------------------------
     */
@@ -62,7 +78,8 @@ return [
     // Create a local user on first SSO sign-in.
     'auto_create_users' => (bool) env('SSO_AUTO_CREATE_USERS', true),
 
-    // Link an existing local user with the same email to the SSO account.
+    // Link an existing local user with the same email to the SSO account
+    // (only when the SSO server reports the email as verified).
     'link_by_email' => (bool) env('SSO_LINK_BY_EMAIL', true),
 
     // Local column => SSO field. Updated on every sign-in.
