@@ -36,8 +36,31 @@ class RedirectToSsoProfile
         }
 
         $separator = str_contains($profile['url'], '?') ? '&' : '?';
+        $target = $profile['url'].$separator.http_build_query(['return_to' => $this->returnTo($request, $profile['paths'])]);
 
-        return redirect()->away($profile['url'].$separator.http_build_query(['return_to' => $this->returnTo($request, $profile['paths'])]));
+        if ($request->hasHeader('X-Livewire-Navigate')) {
+            return $this->leaveLivewireNavigation($target);
+        }
+
+        return redirect()->away($target);
+    }
+
+    /**
+     * wire:navigate loads pages with fetch(), and the browser blocks a fetch that is
+     * redirected to another origin, so Livewire would silently do nothing. Answer with a
+     * small same-origin page instead; Livewire swaps it in and runs its script, which
+     * leaves for the SSO profile with a normal page load.
+     */
+    private function leaveLivewireNavigation(string $target): Response
+    {
+        $url = e($target);
+        $json = json_encode($target, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES);
+
+        return response(<<<HTML
+            <!DOCTYPE html>
+            <html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={$url}"><title>Redirecting…</title></head>
+            <body><a href="{$url}">Continue to your profile</a><script>window.location.replace({$json});</script></body></html>
+            HTML)->header('Cache-Control', 'no-store');
     }
 
     /**

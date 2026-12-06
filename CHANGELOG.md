@@ -4,7 +4,12 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
-## 0.3.0 - Unreleased
+## 0.3.1 - 2026-12-06
+
+### Fixed
+- Profile redirect now works from `wire:navigate` links (Livewire, maryUI and Flux menus). Livewire loads those pages with `fetch()`, and the browser blocked the cross-origin redirect, so clicking the link did nothing.
+
+## 0.3.0 - 2026-12-06
 
 ### Added
 - Profile redirect: when the SSO server turns on "Use the SSO profile page" for this environment, the paths it lists (e.g. `/profile`) redirect to the SSO profile page with a `return_to` link back. Settings come from the server's `GET api/client/config` and are cached (`SSO_SERVER_CONFIG_TTL`, default 600 s). Opt out with `SSO_PROFILE_REDIRECT=false`. Needs an SSO server that has this endpoint.

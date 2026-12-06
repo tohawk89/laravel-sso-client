@@ -29,6 +29,16 @@ it('sends people back to the home page rather than looping or leaving the app', 
     $this->get('/profile', ['Referer' => 'https://elsewhere.example.com/page'])->assertRedirect($home);
 });
 
+it('leaves wire:navigate with a page load instead of a cross-origin redirect', function () {
+    fakeClientConfig(['enabled' => true, 'paths' => ['profile'], 'url' => 'https://sso.example.com/profile?client_id=client-123']);
+    $target = 'https://sso.example.com/profile?client_id=client-123&return_to='.urlencode('http://localhost');
+
+    $this->get('/profile', ['X-Livewire-Navigate' => '1'])
+        ->assertOk()
+        ->assertSee('window.location.replace('.json_encode($target, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES).')', false)
+        ->assertHeader('Cache-Control', 'no-store, private');
+});
+
 it('supports wildcard paths and leaves other pages alone', function () {
     fakeClientConfig(['enabled' => true, 'paths' => ['account/*'], 'url' => 'https://sso.example.com/profile?client_id=client-123']);
 
