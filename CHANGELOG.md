@@ -4,7 +4,7 @@ All notable changes to this package are listed here. Versions follow
 [Semantic Versioning](https://semver.org); while below 1.0, minor versions
 may contain breaking changes.
 
-## 0.5.0 - Unreleased
+## 0.5.0 - 2026-12-23
 
 ### Added
 - `GET /sso/handoff?provider=google` asks the SSO server to go straight to that social provider, so the user skips the SSO login page. Needs an SSO server that supports `provider` on `/oauth/authorize`; older servers ignore it and show their login page.
