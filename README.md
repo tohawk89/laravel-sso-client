@@ -180,6 +180,8 @@ if (params.get('code') && params.get('state') === sessionStorage.getItem('sso_st
 await fetch(`${API}/sso/handoff/token`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
 ```
 
+**Straight to Google:** add `provider: 'google'` to the query in step 1 for a "Continue with Google" button that skips the SSO login page. If the SSO server doesn't offer that provider, the user gets the normal login page.
+
 If sign-in fails, the client gets `error` and `error_description` on its `redirect_uri` instead of a code (`access_denied`, `invalid_request` or `server_error`). A `redirect_uri` that isn't allowed gets a plain 400 page and is never redirected to.
 
 **Mobile apps:** another app can register the same custom URL scheme, so use PKCE. Send `code_challenge` (S256) on step 1 and `code_verifier` with the code on step 4. Set `SSO_TOKEN_HANDOFF_REQUIRE_PKCE=true` to require it from every client.
