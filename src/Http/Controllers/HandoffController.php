@@ -8,8 +8,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Tohawk89\SsoClient\TokenHandoff\TokenHandoff;
 
 /**
- * GET /sso/handoff?redirect_uri=…&state=…[&code_challenge=…] – a SPA or mobile client
- * starts sign-in here and gets a one-time code back on its redirect_uri.
+ * GET /sso/handoff?redirect_uri=…&state=…[&code_challenge=…][&provider=google] – a SPA or mobile client
+ * starts sign-in here and gets a one-time code back on its redirect_uri. `provider` asks
+ * the SSO server to go straight to that social provider instead of its login page.
  */
 class HandoffController
 {
@@ -43,6 +44,14 @@ class HandoffController
             'started_at' => time(),
         ]);
 
-        return Socialite::driver('sso')->redirect();
+        $provider = $request->query('provider');
+        $driver = Socialite::driver('sso');
+
+        // Only a hint: an SSO server that doesn't know or offer the provider shows its login page.
+        if (is_string($provider) && preg_match('/^[a-z0-9_-]{1,32}$/', $provider)) {
+            $driver->with(['provider' => $provider]);
+        }
+
+        return $driver->redirect();
     }
 }

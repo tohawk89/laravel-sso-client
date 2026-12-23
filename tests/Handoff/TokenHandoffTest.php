@@ -80,6 +80,23 @@ it('starts SSO sign-in for an allowed redirect_uri', function () {
     expect(session(TokenHandoff::SESSION))->toMatchArray(['redirect_uri' => 'http://localhost:5173/play', 'state' => 'client-state']);
 });
 
+it('passes a social provider on to the SSO server', function () {
+    $location = $this->get('/sso/handoff?'.http_build_query([
+        'redirect_uri' => 'https://game.example.com/', 'state' => 'client-state', 'provider' => 'google',
+    ]))->headers->get('Location');
+
+    parse_str((string) parse_url($location, PHP_URL_QUERY), $query);
+    expect($query)->toMatchArray(['provider' => 'google', 'code_challenge_method' => 'S256']);
+});
+
+it('leaves out a provider that is missing or malformed', function (mixed $provider) {
+    $location = $this->get('/sso/handoff?'.http_build_query([
+        'redirect_uri' => 'https://game.example.com/', 'state' => 'client-state', 'provider' => $provider,
+    ]))->headers->get('Location');
+
+    expect($location)->toStartWith('https://sso.example.com/oauth/authorize?')->not->toContain('provider');
+})->with(['missing' => null, 'malformed' => 'google&client_id=x', 'array' => [['google']]]);
+
 it('refuses redirect URIs that are not allowed, without redirecting', function (string $uri) {
     $this->get('/sso/handoff?'.http_build_query(['redirect_uri' => $uri, 'state' => 'client-state']))
         ->assertStatus(400);
